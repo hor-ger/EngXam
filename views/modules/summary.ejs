@@ -1,0 +1,18 @@
+<%- include("../partials/header") %>
+<div class="card">
+  <div class="card-body">
+    <h2><%= mod.title %> - Summary</h2>
+    <ul>
+      <li>Vocabulary: <%= prog.vocabScore %>%</li>
+      <li>Grammar: <%= prog.grammarScore %>%</li>
+      <li>Reading: <%= prog.readingScore %>%</li>
+      <li>Roleplay: <%= prog.roleplayScore %>%</li>
+      <li>Writing: <%= prog.writingScore %>%</li>
+    </ul>
+    <p>Pass threshold: <%= mod.passScore %>%</p>
+    <form method="POST" action="/modules/<%= mod._id %>/finish">
+      <button class="btn btn-success" type="submit">Save & Finish Module</button>
+    </form>
+  </div>
+</div>
+<%- include("../partials/footer") %>

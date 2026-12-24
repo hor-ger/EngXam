@@ -1,0 +1,19 @@
+<%- include("../partials/header") %>
+<div class="card">
+  <div class="card-body">
+    <h2><%= mod.title %> - Writing</h2>
+    <p><%= mod.writing.prompt %></p>
+    <form method="POST" action="/modules/<%= mod._id %>/writing">
+      <textarea class="form-control mb-3" name="text" rows="6" required><%= prog.writingSubmission.text %></textarea>
+      <button class="btn btn-primary" type="submit">Evaluate & Summary</button>
+    </form>
+    <% if (prog.writingSubmission.feedback) { %>
+      <hr>
+      <p><strong>Feedback:</strong> <%= prog.writingSubmission.feedback %></p>
+      <ul>
+        <% (prog.writingSubmission.errors || []).forEach(err => { %><li><%= err %></li><% }) %>
+      </ul>
+    <% } %>
+  </div>
+</div>
+<%- include("../partials/footer") %>

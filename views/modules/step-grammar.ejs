@@ -1,0 +1,22 @@
+<%- include("../partials/header") %>
+<div class="card">
+  <div class="card-body">
+    <h2><%= mod.title %> - Grammar</h2>
+    <% if (mod.grammar && mod.grammar.topic) { %><p class="text-body-secondary">Topic: <%= mod.grammar.topic %></p><% } %>
+    <form method="POST" action="/modules/<%= mod._id %>/grammar">
+      <% (mod.grammar?.questions || []).forEach((q, i) => { %>
+        <div class="mb-3">
+          <p class="mb-1"><strong><%= q.sentence %></strong></p>
+          <% q.options.forEach((opt, oi) => { %>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="answers[<%= i %>]" value="<%= oi %>" required>
+              <label class="form-check-label"><%= opt %></label>
+            </div>
+          <% }) %>
+        </div>
+      <% }) %>
+      <button class="btn btn-primary" type="submit">Next: Reading</button>
+    </form>
+  </div>
+</div>
+<%- include("../partials/footer") %>

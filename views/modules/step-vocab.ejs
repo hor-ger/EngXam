@@ -1,0 +1,22 @@
+<%- include("../partials/header") %>
+<div class="card">
+  <div class="card-body">
+    <h2><%= mod.title %> - Vocabulary</h2>
+    <form method="POST" action="/modules/<%= mod._id %>/vocab">
+      <% const options = mod.vocabPairs.map(p => p.match); %>
+      <% mod.vocabPairs.forEach((pair, i) => { %>
+        <div class="mb-3">
+          <p class="mb-1"><strong><%= pair.term %></strong></p>
+          <% options.forEach((opt, oi) => { %>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="vocab_<%= i %>_<%= oi %>" name="matches[<%= i %>]" value="<%= opt %>" required>
+              <label class="form-check-label" for="vocab_<%= i %>_<%= oi %>"><%= opt %></label>
+            </div>
+          <% }) %>
+        </div>
+      <% }) %>
+      <button class="btn btn-primary" type="submit">Next: Grammar</button>
+    </form>
+  </div>
+</div>
+<%- include("../partials/footer") %>

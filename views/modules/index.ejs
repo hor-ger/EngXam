@@ -1,0 +1,32 @@
+<%- include("../partials/header") %>
+<div class="card">
+  <div class="card-body">
+    <h1>Modules</h1>
+    <% let moduleCounter = 0; %>
+    <% modules.forEach(m => {
+      const p = progressMap.get(String(m._id));
+      const isReview = !Number.isInteger(m.order);
+      if (!isReview) moduleCounter += 1;
+    %>
+      <div class="border rounded p-3 mb-2 d-flex flex-wrap justify-content-between align-items-center gap-2 <%= isReview ? 'border-warning bg-warning-subtle' : '' %>">
+        <div>
+          <% if (isReview) { %>
+            <span class="badge text-bg-warning me-2">Review</span>
+            <strong><%= m.title %></strong>
+          <% } else { %>
+            <span class="badge text-bg-secondary me-2"><%= moduleCounter %>.</span>
+            <strong><%= m.title %></strong>
+          <% } %>
+          <span class="text-body-secondary">(<%= m.level %>)</span>
+          <% if (p) { %>
+            <span class="ms-2">- Best: <%= p.totalScore %>% <%= p.passed ? "(Passed)" : "(Retry)" %></span>
+          <% } %>
+        </div>
+        <a class="btn btn-sm <%= isReview ? 'btn-warning' : 'btn-primary' %>" href="/modules/<%= m._id %>?step=vocab">
+          <%= isReview ? "Start Review" : "Open" %>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<%- include("../partials/footer") %>
